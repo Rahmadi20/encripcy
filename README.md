@@ -1,0 +1,2 @@
+# encripcy
+ini tugas
