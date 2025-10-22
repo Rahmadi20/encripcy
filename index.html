@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Enkripsi Vigenère</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .output {
+      background: #f9f9f9;
+      padding: 10px;
+      border: 1px dashed #ccc;
+      border-radius: 5px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Enkripsi Vigenère</h2>
+
+    <label for="plaintext">Teks Asli:</label>
+    <textarea id="plaintext" rows="3"></textarea>
+
+    <label for="key">Kunci:</label>
+    <input type="text" id="key">
+
+    <button onclick="encrypt()">Enkripsi</button>
+
+    <h3>Hasil Enkripsi:</h3>
+    <div class="output" id="result"></div>
+  </div>
+
+  <script>
+    function encrypt() {
+      const plaintext = document.getElementById('plaintext').value.toUpperCase().replace(/[^A-Z]/g, '');
+      const key = document.getElementById('key').value.toUpperCase().replace(/[^A-Z]/g, '');
+
+      if (!plaintext || !key) {
+        document.getElementById('result').textContent = 'Teks dan kunci harus diisi dengan huruf A-Z.';
+        return;
+      }
+
+      let result = '';
+      for (let i = 0; i < plaintext.length; i++) {
+        const p = plaintext.charCodeAt(i) - 65;
+        const k = key.charCodeAt(i % key.length) - 65;
+        const c = (p + k) % 26;
+        result += String.fromCharCode(c + 65);
+      }
+
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
